@@ -1,0 +1,29 @@
+name: Package local jsQR vendor asset
+
+on:
+  push:
+    paths:
+      - "vendor/jsQR-1.4.0.js"
+      - "vendor/jsQR-LICENSE.txt"
+      - ".github/workflows/vendor-jsqr.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare vendor artifact
+        run: |
+          mkdir -p dist
+          cp vendor/jsQR-1.4.0.js dist/jsQR.js
+          cp vendor/jsQR-LICENSE.txt dist/jsQR-LICENSE.txt
+          printf '%s\n' 'jsQR 1.4.0 | cozmo/jsQR | Apache License 2.0' > dist/THIRD_PARTY_NOTICE.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miielo-jsqr-vendor
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
